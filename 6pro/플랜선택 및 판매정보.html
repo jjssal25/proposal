@@ -188,7 +188,7 @@ const DATA = {
   plus:  { name: '플러스 플랜', fee: '26.5%', cnt: 19, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['패션플러스','하프클럽','보리보리','스마트스코어']],['종합몰',['SSG','CJ온스타일','롯데홈쇼핑','홈앤쇼핑','GS샵','SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티']]] }
 };
 const TIERS = [['1 ~ 5,000개','66,000원'],['5,001 ~ 10,000개','99,000원'],['10,001 ~ 50,000개','198,000원'],['50,001 ~ 100,000개','297,000원'],['100,001 ~ 250,000개','396,000원'],['250,001개 ~','순 거래액의 1%','전월 기준 · 최소 396,000원']];
-const GUIDE = ['판매수수료에는 연동 쇼핑몰에 납부해야 하는 수수료가 포함되어 있습니다.','계약기간 중도해지시에도 별도 수수료가 발생하지 않습니다.','배송지연시 배송지연일에 해당하는 페널티 금액이 부과됩니다.(판매금액 X 페널티 비율)','주문접수(입금확인) 후 최대 2일(48시간) 내에 송장입력 및 "배송중"으로 상태가 변경되지 않을 경우 배송지연 1일차로 인식됩니다.','입점사가 등록한 상품이 재고수량 미확인 또는 품절처리 지연으로 인해 주문취소가 되는 경우 품질 페널티 금액이 부과됩니다.(판매금액 X 품질페널티 비율)'];
+const GUIDE = ['판매수수료에는 연동 쇼핑몰에 납부해야 하는 수수료가 포함되어 있습니다.','계약기간 중도해지시에도 별도 수수료가 발생하지 않습니다.','배송지연시 배송지연일에 해당하는 페널티 금액이 부과됩니다.(판매금액 X 페널티 비율)','주문접수(입금확인) 후 최대 2일(48시간) 내에 송장입력 및 "배송중"으로 상태가 변경되지 않을 경우 배송지연 1일차로 인식됩니다.','입점사가 등록한 상품이 재고수량 미확인 또는 품절처리 지연으로 인해 주문취소가 되는 경우 품절 페널티 금액이 부과됩니다.(판매금액 X 품절페널티 비율)'];
 const CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -244,7 +244,7 @@ function render() {
         '<ol class="tiers" aria-label="등록 상품 수별 서비스 이용료">' + TIERS.map(([r, p, sub], i) => '<li class="tr" style="--i:' + i + '"><span class="tr__r">' + r + '</span><strong class="tr__p">' + p + '</strong>' + (sub ? '<span class="tr__s">' + sub + '</span>' : '') + '</li>').join('') + '</ol>' +
         '<div class="fee-var__ref">상품 수가 늘어날수록 이용료가 올라가요. 판매금액(당월 정산확정 기준)이 50만원을 넘으면 결제 대상이에요.</div></td></tr>' +
       '<tr><th scope="row">배송지연 페널티</th><td colspan="3"><span class="pen"><span class="chip">1일차 3%</span><span class="chip">2일차 6%</span><span class="chip">3일차 9%</span><span class="chip">3일 이상 10%</span></span></td></tr>' +
-      '<tr><th scope="row">품질 페널티</th><td colspan="3">3%</td></tr></tbody></table></div></div></section>' +
+      '<tr><th scope="row">품절 페널티</th><td colspan="3">3%</td></tr></tbody></table></div></div></section>' +
     '<section><div class="sec__head"><h2 class="sec__title">서비스 이용 해지 및 일시정지</h2></div><div class="pair">' +
       '<div class="ac"><h3>계약 일시정지 안내</h3><ul class="bl"><li>셀러허브에 판매중인 모든 상품은 일정시간이 지난 후 판매중단이 됩니다.</li><li>계약 일시정지 기간 동안은 월 서비스 이용료가 발생하지 않습니다.</li></ul><button type="button" class="btn-md" data-demo="계약 일시정지">계약일시정지</button></div>' +
       '<div class="ac"><h3>서비스 해지(퇴점) 안내</h3><ul class="bl"><li>퇴점 신청 후 셀러허브 운영자가 연락을 드리며, 최종 퇴점 의사가 있으실 경우 운영관리자에서 최종 퇴점 처리를 해드립니다.</li><li>퇴점 완료 후 [상품연동, 주문/교환/반품]건이 존재하는 경우 퇴점 완료일로부터 90일간 셀러 어드민을 로그인하실 수 있습니다.</li></ul><button type="button" class="btn-md btn-md--danger" data-demo="퇴점 신청">퇴점 신청</button></div>' +
