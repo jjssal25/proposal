@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>플랜선택 및 판매정보</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,6 +133,16 @@ td strong { font-weight: 700; }
 .fee-var__tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--banner); border: 1px solid var(--banner-line); color: var(--action-text); font-size: 12px; font-weight: 600; }
 .fee-var__ref { margin-top: 4px; font-size: 12px; line-height: 18px; color: var(--fg-strong); }
 
+
+.fee-var__v { font-size: 13px; font-weight: 700; }
+.tiers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line-table); border: 1px solid var(--line-table); border-radius: 6px; overflow: hidden; }
+.tr { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: color-mix(in srgb, var(--action) calc(var(--i) * 4%), var(--surface)); }
+.tr__r { font-size: 11px; line-height: 16px; color: var(--fg-muted); }
+.tr__p { font-size: 13px; line-height: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tr__s { font-size: 11px; line-height: 16px; color: var(--fg-muted); }
+@media (max-width: 1100px) { .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* 해지 */
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 800px) { .pair { grid-template-columns: minmax(0, 1fr); } }
@@ -173,12 +182,12 @@ td strong { font-weight: 700; }
 
 <script>
 const DATA = {
-  pro6:  { name: '6pro 플랜',  fee: '6%',    cnt: 26, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON','스마트스토어','토스쇼핑']],['전문몰',['패션플러스','하프클럽','보리보리','스마트스코어','퀸잇']],['종합몰',['SSG','CJ온스타일','롯데홈쇼핑','홈앤쇼핑','GS샵','SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티','H몰']],['폐쇄몰',['베네피아','LG라이프사이클']]] },
+  pro6:  { name: '6pro 플랜',  fee: '6%',    cnt: 25, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON','스마트스토어','토스쇼핑']],['전문몰',['패션플러스','하프클럽','보리보리','스마트스코어','퀸잇']],['종합몰',['SSG','CJ온스타일','롯데홈쇼핑','홈앤쇼핑','GS샵','SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티','H몰']],['폐쇄몰',['베네피아','LG라이프사이클']]] },
   start: { name: '스타트 플랜', fee: '15%',   cnt: 6,  cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['스마트스코어']]] },
   basic: { name: '베이직 플랜', fee: '21.5%', cnt: 12, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['하프클럽','보리보리','스마트스코어']],['종합몰',['SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티']]] },
   plus:  { name: '플러스 플랜', fee: '26.5%', cnt: 19, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['패션플러스','하프클럽','보리보리','스마트스코어']],['종합몰',['SSG','CJ온스타일','롯데홈쇼핑','홈앤쇼핑','GS샵','SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티']]] }
 };
-const TIERS = [['1 ~ 5,000개','66,000원'],['5,001 ~ 10,000개','99,000원'],['10,001 ~ 50,000개','198,000원'],['50,001 ~ 100,000개','297,000원'],['100,001 ~ 250,000개','396,000원'],['250,001개 ~','전월 순 거래액의 1% (최소 396,000원)']];
+const TIERS = [['1 ~ 5,000개','66,000원'],['5,001 ~ 10,000개','99,000원'],['10,001 ~ 50,000개','198,000원'],['50,001 ~ 100,000개','297,000원'],['100,001 ~ 250,000개','396,000원'],['250,001개 ~','순 거래액의 1%','전월 기준 · 최소 396,000원']];
 const GUIDE = ['판매수수료에는 연동 쇼핑몰에 납부해야 하는 수수료가 포함되어 있습니다.','계약기간 중도해지시에도 별도 수수료가 발생하지 않습니다.','배송지연시 배송지연일에 해당하는 페널티 금액이 부과됩니다.(판매금액 X 페널티 비율)','주문접수(입금확인) 후 최대 2일(48시간) 내에 송장입력 및 "배송중"으로 상태가 변경되지 않을 경우 배송지연 1일차로 인식됩니다.','입점사가 등록한 상품이 재고수량 미확인 또는 품절처리 지연으로 인해 주문취소가 되는 경우 품질 페널티 금액이 부과됩니다.(판매금액 X 품질페널티 비율)'];
 const CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -227,13 +236,13 @@ function render() {
       grp('성장형 플랜', '판매가를 자동으로 설정해요', ['공급가를 기반으로 쇼핑몰의 수수료에 맞춰 판매가를 자동 설정해요.', '연동되는 쇼핑몰은 판매상품의 카테고리 및 판매 안정성(발송 약정일 준수율, 품절율, 가송장율, CS 회신율)에 따라 상이할 수 있어요.', '상품에 설정한 공급가 그대로 정산 받아요.'], card('pro6'), true) +
       grp('표준형 플랜', '등록한 판매가 그대로 판매해요', ['등록하신 상품 판매가 그대로 쇼핑몰에 등록돼요.', '상품의 판매가 관리가 필요한 분들께 추천해요.'], card('start') + card('basic') + card('plus')) +
       '</div></section>' +
-    '<section><div class="sec__head"><h2 class="sec__title">서비스 이용료 정보</h2></div><div class="card">' +
-      '<div class="co"><span class="co__i" aria-hidden="true">i</span><ul class="bl" style="padding-left:16px;margin:0"><li>판매금액(당월 정산확정 기준)이 50만원이 넘으면 결제대상입니다.</li><li>등록 상품 수에 따라 차등 청구됩니다.(VAT포함)</li></ul></div>' +
-      '<div class="tblw tier"><table><thead><tr><th scope="col">등록된 상품 수</th><th scope="col">이용료</th></tr></thead><tbody>' + TIERS.map(([a, b]) => '<tr><td>' + a + '</td><td>' + b + '</td></tr>').join('') + '</tbody></table></div></div></section>' +
     '<section><div class="sec__head"><h2 class="sec__title">서비스 이용 정보</h2></div><div class="card"><div class="tblw"><table class="info"><tbody>' +
       '<tr><th scope="row">서비스 이용 안내</th><td colspan="3"><ul class="tl">' + GUIDE.map((g) => '<li>' + esc(g) + '</li>').join('') + '</ul></td></tr>' +
       '<tr><th scope="row">서비스 플랜명</th><td>' + planCell + '</td><th scope="row">계약기간</th><td>12개월 (중도해지 가능, 위약금 없음)</td></tr>' +
-      '<tr><th scope="row">판매수수료(VAT포함)</th><td>' + feeCell + '</td><th scope="row">서비스 이용료(VAT포함)</th><td><div class="fee-var"><strong>66,000원 ~</strong><span class="fee-var__tag">등록 상품 수에 따라 달라져요</span></div><div class="fee-var__ref">상품 수별 이용료는 위 「서비스 이용료 정보」 표에서 확인하세요.</div></td></tr>' +
+      '<tr><th scope="row">판매수수료(VAT포함)</th><td colspan="3">' + feeCell + '</td></tr>' +
+      '<tr><th scope="row">서비스 이용료(VAT포함)</th><td colspan="3"><div class="fee-var"><strong class="fee-var__v">월 66,000원부터</strong><span class="fee-var__tag">등록 상품 수에 따라 달라져요</span></div>' +
+        '<ol class="tiers" aria-label="등록 상품 수별 서비스 이용료">' + TIERS.map(([r, p, sub], i) => '<li class="tr" style="--i:' + i + '"><span class="tr__r">' + r + '</span><strong class="tr__p">' + p + '</strong>' + (sub ? '<span class="tr__s">' + sub + '</span>' : '') + '</li>').join('') + '</ol>' +
+        '<div class="fee-var__ref">상품 수가 늘어날수록 이용료가 올라가요. 판매금액(당월 정산확정 기준)이 50만원을 넘으면 결제 대상이에요.</div></td></tr>' +
       '<tr><th scope="row">배송지연 페널티</th><td colspan="3"><span class="pen"><span class="chip">1일차 3%</span><span class="chip">2일차 6%</span><span class="chip">3일차 9%</span><span class="chip">3일 이상 10%</span></span></td></tr>' +
       '<tr><th scope="row">품질 페널티</th><td colspan="3">3%</td></tr></tbody></table></div></div></section>' +
     '<section><div class="sec__head"><h2 class="sec__title">서비스 이용 해지 및 일시정지</h2></div><div class="pair">' +
@@ -269,5 +278,3 @@ $('#app').addEventListener('click', (e) => {
 $('#reset').addEventListener('click', () => { S.sel = null; S.saved = false; S.agree = false; S.open = {}; render(); window.scrollTo({ top: 0 }); });
 render();
 </script>
-
-</body></html>
