@@ -1,0 +1,273 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>플랜선택 및 판매정보</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 셀러어드민 콘텐츠 영역: 흰 카드 + 얇은 회색 테두리, 브랜드 블루는 선택/강조에만 */
+:root {
+  --font: Pretendard, "Pretendard Variable", "Noto Sans KR", system-ui, sans-serif;
+  --bg: #FAFAFC; --surface: #FFFFFF; --fg: #2E2E2E; --fg-input: #47484D; --fg-muted: #6C6C6C; --fg-help: #5A6080; --fg-strong: #3A3B3F;
+  --action: #2C9EFF; --action-soft: #EFF7FF; --action-text: #0A5CB0; --danger: #EA2B2B;
+  --line-card: #D7D8DB; --line-light: #DEDEDE; --line-table: #D1D1D1; --line-radio: #767676;
+  --th: #F0F0F0; --tag: #E6E9F0; --banner: #F5F6FC; --banner-line: #E6E9F5;
+  --caution-bg: #FFF8EB; --caution-fg: #363A4D; --caution-dot: #ED7C09; --callout-fg: #242633;
+  --disabled-bg: #EEEEEE; --disabled-fg: #9A9A9A; --on-action: #FFFFFF; --toast-bg: #2E2E2E; --toast-fg: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15171C; --surface: #1D2027; --fg: #ECEDEF; --fg-input: #C9CBD1; --fg-muted: #9A9DA6; --fg-help: #A3A9C4; --fg-strong: #D5D7DC;
+  --action: #4DAEFF; --action-soft: #1A2B3F; --action-text: #7CC2FF; --danger: #FF6B6B;
+  --line-card: #353944; --line-light: #2C303A; --line-table: #3A3F4B; --line-radio: #8A8E99;
+  --th: #262A33; --tag: #2C313D; --banner: #1E2230; --banner-line: #2E3447;
+  --caution-bg: #2E2616; --caution-fg: #E8DFCB; --caution-dot: #F0932B; --callout-fg: #D9E4F2;
+  --disabled-bg: #2A2D35; --disabled-fg: #6F737D; --on-action: #0B1220; --toast-bg: #ECEDEF; --toast-fg: #15171C;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15171C; --surface: #1D2027; --fg: #ECEDEF; --fg-input: #C9CBD1; --fg-muted: #9A9DA6; --fg-help: #A3A9C4; --fg-strong: #D5D7DC;
+  --action: #4DAEFF; --action-soft: #1A2B3F; --action-text: #7CC2FF; --danger: #FF6B6B;
+  --line-card: #353944; --line-light: #2C303A; --line-table: #3A3F4B; --line-radio: #8A8E99;
+  --th: #262A33; --tag: #2C313D; --banner: #1E2230; --banner-line: #2E3447;
+  --caution-bg: #2E2616; --caution-fg: #E8DFCB; --caution-dot: #F0932B; --callout-fg: #D9E4F2;
+  --disabled-bg: #2A2D35; --disabled-fg: #6F737D; --on-action: #0B1220; --toast-bg: #ECEDEF; --toast-fg: #15171C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); -webkit-font-smoothing: antialiased; padding-block: 0 80px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.wrap { max-width: 1680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 900px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
+h1 { margin: 0; line-height: 56px; font-size: 24px; font-weight: 700; letter-spacing: -1px; }
+.main { display: flex; flex-direction: column; gap: 32px; }
+
+/* 안내 배너 */
+.bn { display: flex; align-items: center; gap: 14px; padding: 18px 28px; background: var(--banner); border: 1px solid var(--banner-line); border-radius: 8px; font-size: 18px; line-height: 28px; font-weight: 600; letter-spacing: -.4px; }
+.bn__i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--action-text); color: var(--surface); font-size: 15px; font-weight: 700; }
+.bn strong { color: var(--action-text); text-decoration: underline; font-weight: 700; }
+@media (max-width: 600px) { .bn { padding: 14px 16px; font-size: 16px; line-height: 24px; } }
+
+/* 섹션 */
+.sec__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; }
+.sec__title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 700; }
+.sec__help { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--fg-strong); }
+.req { color: var(--danger); font-weight: 500; }
+.card { background: var(--surface); border: 1px solid var(--line-card); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+@media (max-width: 600px) { .card { padding: 16px; } }
+
+/* 플랜 그룹 */
+.grp { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+.grp + .grp { padding-top: 24px; border-top: 1px solid var(--line-light); }
+@media (max-width: 1000px) { .grp { grid-template-columns: minmax(0, 1fr); } }
+.gi { background: var(--bg); border: 1px solid var(--line-light); border-radius: 8px; padding: 20px; min-width: 0; }
+.gi h3 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 700; }
+.gi__sub { margin: 2px 0 0; font-size: 12px; line-height: 18px; color: var(--fg-help); }
+ul.bl { margin: 0; padding-left: 16px; }
+.gi ul.bl { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 20px; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; min-width: 0; }
+.plans--one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1250px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+
+/* 플랜 카드 */
+.pc { display: flex; flex-direction: column; padding: 20px; background: var(--surface); border: 1px solid var(--line-card); border-radius: 8px; min-width: 0; }
+.pc--on { padding: 19px; border: 2px solid var(--action); background: var(--action-soft); }
+.pc__top { display: block; cursor: pointer; }
+.pc--saved .pc__top { cursor: default; }
+.pc__radio { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.pc__radio:focus-visible + .pc__sum .rd { outline: 2px solid var(--fg); outline-offset: 2px; }
+.pc__sum { display: flex; flex-direction: column; gap: 14px; }
+.pc--wide .pc__sum { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 56px; }
+.pc--wide .pc__head { min-width: 220px; }
+.pc__head { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+.pc__name { font-size: 18px; line-height: 28px; font-weight: 700; letter-spacing: -.5px; }
+.rd { flex: none; width: 24px; height: 24px; border: 2px solid var(--line-radio); border-radius: 50%; background: var(--surface); }
+.pc--on .rd { border-color: var(--action); box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 12px var(--action); }
+.bdg { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 700; color: var(--action-text); background: var(--surface); border: 1px solid var(--action); border-radius: 12px; white-space: nowrap; }
+.pc__fee { display: flex; align-items: baseline; gap: 6px; }
+.pc__feel, .pc__vat { font-size: 12px; color: var(--fg-muted); }
+.pc__num { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.pc--on .pc__num { color: var(--action-text); }
+.pc__cnt { font-size: 13px; line-height: 19px; color: var(--fg-input); }
+.pc__cnt strong { color: var(--fg); }
+.pc__hint { margin: 12px 0 0; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--action-text); }
+.pc__tg { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 38px; margin-top: 16px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--fg-input); background: var(--surface); border: 1px solid var(--line-card); border-radius: 8px; }
+.pc__tg:hover { border-color: var(--action); }
+.pc--wide .pc__tg { width: auto; align-self: flex-start; padding: 0 16px; }
+.pc__chev { display: inline-flex; transition: transform .15s; }
+.pc__tg[aria-expanded="true"] .pc__chev { transform: rotate(180deg); }
+.pc__list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-light); }
+.pc__cat { display: flex; align-items: flex-start; gap: 12px; }
+.pc__catname { flex: none; width: 56px; font-size: 12px; line-height: 24px; font-weight: 700; color: var(--fg-muted); }
+.pc__chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.chip { display: inline-block; padding: 0 8px; font-size: 12px; line-height: 24px; background: var(--tag); border-radius: 4px; white-space: nowrap; }
+.pc--on .chip { background: var(--surface); }
+
+/* 사용중 요약 */
+.cur { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding: 16px 20px; background: var(--action-soft); border: 1px solid var(--action); border-radius: 8px; }
+.cur__lab { font-size: 13px; color: var(--fg-muted); }
+.cur__name { font-size: 16px; font-weight: 700; }
+.cur__sep { width: 1px; height: 16px; background: var(--line-radio); }
+.cur__item { font-size: 14px; color: var(--fg-input); }
+.cur__item strong { color: var(--fg); }
+@media (max-width: 600px) { .cur__sep { display: none; } }
+
+/* 표 */
+.tblw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { border: 1px solid var(--line-table); text-align: left; vertical-align: middle; }
+th { width: 250px; padding: 10px 12px 9px 18px; background: var(--th); color: var(--fg-muted); font-size: 13px; line-height: 19px; font-weight: 400; }
+td { padding: 10px 10px 9px 18px; font-size: 12px; line-height: 19px; }
+td strong { font-weight: 700; }
+.info { min-width: 720px; }
+@media (max-width: 600px) { th { width: 120px; } }
+.muted { color: var(--fg-muted); }
+.co { display: flex; gap: 14px; padding: 16px 20px 16px 22px; background: var(--action-soft); border-radius: 8px; font-size: 13px; line-height: 19.5px; color: var(--callout-fg); }
+.co__i { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: var(--action-text); color: var(--surface); font-size: 12px; font-weight: 700; }
+.tier { margin-top: -8px; }
+.tier th, .tier td { border-left: 0; border-right: 0; padding: 10px 18px 9px; }
+.tier th { width: 40%; height: 40px; }
+.tier td:first-child { width: 40%; }
+.tier tr.on td { background: var(--action-soft); font-weight: 700; }
+.tl { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px; }
+.pen { display: flex; flex-wrap: wrap; gap: 4px; }
+.fee-var { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.fee-var__tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--banner); border: 1px solid var(--banner-line); color: var(--action-text); font-size: 12px; font-weight: 600; }
+.fee-var__ref { margin-top: 4px; font-size: 12px; line-height: 18px; color: var(--fg-strong); }
+
+/* 해지 */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 800px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.ac { display: flex; flex-direction: column; padding: 20px; background: var(--surface); border: 1px solid var(--line-card); border-radius: 8px; }
+.ac h3 { margin: 0; font-size: 14px; line-height: 22px; font-weight: 700; }
+.ac ul.bl { flex: 1; margin-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; }
+.btn-md { align-self: flex-start; height: 38px; margin-top: 16px; padding: 0 16px; font-size: 13px; font-weight: 600; background: var(--surface); border-radius: 8px; border: 1px solid var(--line-card); color: var(--fg-input); }
+.btn-md--danger { color: var(--danger); border-color: var(--danger); }
+
+/* 하단 */
+.act { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 8px; }
+.cs { width: 100%; max-width: 880px; background: var(--surface); border: 1px solid var(--line-card); border-radius: 8px; overflow: hidden; }
+.cs__msg { position: relative; margin: 0; padding: 18px 20px 18px 56px; font-size: 14px; line-height: 22px; color: var(--caution-fg); background: var(--caution-bg); }
+.cs__msg::before { content: "!"; position: absolute; left: 22px; top: 19px; width: 20px; height: 20px; border-radius: 50%; background: var(--caution-dot); color: #fff; font-size: 13px; line-height: 20px; font-weight: 700; text-align: center; }
+.cs__chk { position: relative; display: flex; align-items: center; gap: 10px; padding: 16px 20px; font-size: 14px; line-height: 22px; font-weight: 500; cursor: pointer; }
+.cs__input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.cs__input:focus-visible + .ck { outline: 2px solid var(--fg); outline-offset: 2px; }
+.ck { position: relative; flex: none; width: 20px; height: 20px; border: 2px solid var(--line-radio); border-radius: 4px; background: var(--surface); }
+.cs__input:checked + .ck { background: var(--action); border-color: var(--action); }
+.cs__input:checked + .ck::after { content: ""; position: absolute; left: 4px; top: 0; width: 5px; height: 10px; border: solid var(--on-action); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.btn-finish { width: 225px; max-width: 100%; height: 54px; font-size: 18px; font-weight: 500; color: var(--on-action); background: var(--action); border: 0; border-radius: 8px; }
+.btn-finish:disabled { color: var(--disabled-fg); background: var(--disabled-bg); cursor: not-allowed; }
+.act__help { margin: 0; font-size: 13px; line-height: 19px; color: var(--fg-muted); }
+.demo { margin-top: 24px; text-align: center; font-size: 12px; color: var(--fg-muted); }
+.demo button { border: 0; background: none; padding: 4px 6px; color: var(--action-text); text-decoration: underline; font-size: 12px; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 8px; background: var(--toast-bg); color: var(--toast-fg); font-size: 14px; line-height: 20px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 20; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .pc__chev, .toast { transition: none; } }
+</style>
+
+<div class="wrap">
+  <h1>플랜선택 및 판매정보</h1>
+  <div class="main" id="app"></div>
+  <p class="demo" id="demo" hidden>시안 확인용 화면이에요. 선택한 플랜은 저장되지 않아요. <button type="button" id="reset">선택 화면 다시 보기</button></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {
+  pro6:  { name: '6pro 플랜',  fee: '6%',    cnt: 26, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON','스마트스토어','토스쇼핑']],['전문몰',['패션플러스','하프클럽','보리보리','스마트스코어','퀸잇']],['종합몰',['SSG','CJ온스타일','롯데홈쇼핑','홈앤쇼핑','GS샵','SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티','H몰']],['폐쇄몰',['베네피아','LG라이프사이클']]] },
+  start: { name: '스타트 플랜', fee: '15%',   cnt: 6,  cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['스마트스코어']]] },
+  basic: { name: '베이직 플랜', fee: '21.5%', cnt: 12, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['하프클럽','보리보리','스마트스코어']],['종합몰',['SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티']]] },
+  plus:  { name: '플러스 플랜', fee: '26.5%', cnt: 19, cats: [['자사몰',['레이틀리']],['오픈마켓',['G마켓','옥션','11번가','롯데ON']],['전문몰',['패션플러스','하프클럽','보리보리','스마트스코어']],['종합몰',['SSG','CJ온스타일','롯데홈쇼핑','홈앤쇼핑','GS샵','SK스토아','신세계TV','W쇼핑','KT알파','쇼핑엔티']]] }
+};
+const TIERS = [['1 ~ 5,000개','66,000원'],['5,001 ~ 10,000개','99,000원'],['10,001 ~ 50,000개','198,000원'],['50,001 ~ 100,000개','297,000원'],['100,001 ~ 250,000개','396,000원'],['250,001개 ~','전월 순 거래액의 1% (최소 396,000원)']];
+const GUIDE = ['판매수수료에는 연동 쇼핑몰에 납부해야 하는 수수료가 포함되어 있습니다.','계약기간 중도해지시에도 별도 수수료가 발생하지 않습니다.','배송지연시 배송지연일에 해당하는 페널티 금액이 부과됩니다.(판매금액 X 페널티 비율)','주문접수(입금확인) 후 최대 2일(48시간) 내에 송장입력 및 "배송중"으로 상태가 변경되지 않을 경우 배송지연 1일차로 인식됩니다.','입점사가 등록한 상품이 재고수량 미확인 또는 품절처리 지연으로 인해 주문취소가 되는 경우 품질 페널티 금액이 부과됩니다.(판매금액 X 품질페널티 비율)'];
+const CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const S = { sel: null, saved: false, agree: false, open: {} };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const isOpen = (id) => (S.open[id] !== undefined ? S.open[id] : S.sel === id);
+
+function card(id) {
+  const d = DATA[id], on = S.sel === id, o = isOpen(id), wide = id === 'pro6';
+  const cls = 'pc' + (wide ? ' pc--wide' : '') + (on ? ' pc--on' : '') + (S.saved ? ' pc--saved' : '');
+  const head = (S.saved ? '' : '<span class="rd"></span>') + '<span class="pc__name">' + d.name + '</span>' +
+    (on ? '<span class="bdg">' + (S.saved ? CHECK + '사용중' : '선택됨') + '</span>' : '');
+  const sum = '<span class="pc__sum"><span class="pc__head">' + head + '</span>' +
+    '<span class="pc__fee"><span class="pc__feel">판매 수수료</span><span class="pc__num">' + d.fee + '</span><span class="pc__vat">VAT포함</span></span>' +
+    '<span class="pc__cnt">연동 쇼핑몰 <strong>최대 ' + d.cnt + '개</strong> 지원</span></span>';
+  const top = S.saved
+    ? '<div class="pc__top">' + sum + '</div>'
+    : '<label class="pc__top"><input class="pc__radio" type="radio" name="plan" id="plan-' + id + '" value="' + id + '"' + (on ? ' checked' : '') + '>' + sum + '</label>';
+  const hint = (!S.saved && on && id === 'pro6' && !S.agree) ? '<p class="pc__hint">페이지 하단의 동의 항목을 확인해 주세요.</p>' : '';
+  const list = o ? '<div class="pc__list" id="list-' + id + '">' + d.cats.map(([l, ms]) => '<div class="pc__cat"><span class="pc__catname">' + l + '</span><span class="pc__chips">' + ms.map((m) => '<span class="chip">' + esc(m) + '</span>').join('') + '</span></div>').join('') + '</div>' : '';
+  return '<div class="' + cls + '">' + top + hint +
+    '<button type="button" class="pc__tg" data-toggle="' + id + '" aria-expanded="' + o + '" aria-controls="list-' + id + '"><span>' + (o ? '연동 쇼핑몰 접기' : '연동 쇼핑몰 보기') + '</span><span class="pc__chev">' + CHEV + '</span></button>' + list + '</div>';
+}
+function grp(title, sub, items, cards, one) {
+  return '<div class="grp"><div class="gi"><h3>' + title + '</h3><p class="gi__sub">' + sub + '</p><ul class="bl">' + items.map((i) => '<li>' + i + '</li>').join('') + '</ul></div><div class="plans' + (one ? ' plans--one' : '') + '">' + cards + '</div></div>';
+}
+
+function render() {
+  const d = S.sel ? DATA[S.sel] : null;
+  const planCell = d ? '<strong>' + d.name + '</strong>' : '<span class="muted">플랜을 선택하면 표시돼요.</span>';
+  const feeCell = d ? '<strong>' + d.fee + '</strong>' : '<span class="muted">플랜을 선택하면 표시돼요.</span>';
+  const cur = S.saved ? '<div class="cur"><span class="bdg">' + CHECK + '사용중</span><span class="cur__lab">현재 이용 중인 플랜</span><span class="cur__name">' + d.name + '</span><span class="cur__sep"></span><span class="cur__item">판매 수수료 <strong>' + d.fee + '</strong> (VAT포함)</span><span class="cur__sep"></span><span class="cur__item">연동 쇼핑몰 <strong>최대 ' + d.cnt + '개</strong> 지원</span></div>' : '';
+  const showConsent = !S.saved && S.sel === 'pro6';
+  const cantFinish = !S.sel || (showConsent && !S.agree);
+  const helper = !S.sel ? '플랜을 선택하면 완료할 수 있어요.' : (showConsent && !S.agree ? '동의 항목을 확인하고 체크하면 완료할 수 있어요.' : '');
+  const act = S.saved ? '' : '<div class="act">' +
+    (showConsent ? '<div class="cs"><p class="cs__msg">6pro 플랜은 셀러허브가 제휴한 모든 채널에 상품이 연동되는 플랜입니다. 단, 운영 상황에 따라 제휴몰은 추가되거나 변경될 수 있습니다.</p><label class="cs__chk" for="agree"><input class="cs__input" type="checkbox" id="agree"' + (S.agree ? ' checked' : '') + '><span class="ck"></span><span>위 내용을 확인하였으며 이에 동의합니다. <span class="req">(필수)</span></span></label></div>' : '') +
+    '<button type="button" class="btn-finish" id="finish"' + (cantFinish ? ' disabled' : '') + '>완료</button>' + (helper ? '<p class="act__help">' + helper + '</p>' : '') + '</div>';
+
+  $('#app').innerHTML =
+    '<div class="bn"><span class="bn__i" aria-hidden="true">i</span><span>이용약관, 사업자 정보, 기본 정보, 로그인 기록은 <strong>마이페이지</strong>에서 확인할 수 있어요.</span></div>' +
+    '<section><div class="sec__head"><h2 class="sec__title">플랜 정보' + (S.saved ? '' : '<span class="req"> *</span>') + '</h2><span class="sec__help">' + (S.saved ? '각 플랜별 판매 수수료와 연동 쇼핑몰을 확인하실 수 있어요. 플랜 변경을 원하실 경우 셀러톡으로 문의해 주세요.' : '이용할 플랜을 선택해 주세요.') + '</span></div>' +
+      '<div class="card" role="' + (S.saved ? 'group' : 'radiogroup') + '" aria-label="플랜 선택">' + cur +
+      grp('성장형 플랜', '판매가를 자동으로 설정해요', ['공급가를 기반으로 쇼핑몰의 수수료에 맞춰 판매가를 자동 설정해요.', '연동되는 쇼핑몰은 판매상품의 카테고리 및 판매 안정성(발송 약정일 준수율, 품절율, 가송장율, CS 회신율)에 따라 상이할 수 있어요.', '상품에 설정한 공급가 그대로 정산 받아요.'], card('pro6'), true) +
+      grp('표준형 플랜', '등록한 판매가 그대로 판매해요', ['등록하신 상품 판매가 그대로 쇼핑몰에 등록돼요.', '상품의 판매가 관리가 필요한 분들께 추천해요.'], card('start') + card('basic') + card('plus')) +
+      '</div></section>' +
+    '<section><div class="sec__head"><h2 class="sec__title">서비스 이용료 정보</h2></div><div class="card">' +
+      '<div class="co"><span class="co__i" aria-hidden="true">i</span><ul class="bl" style="padding-left:16px;margin:0"><li>판매금액(당월 정산확정 기준)이 50만원이 넘으면 결제대상입니다.</li><li>등록 상품 수에 따라 차등 청구됩니다.(VAT포함)</li></ul></div>' +
+      '<div class="tblw tier"><table><thead><tr><th scope="col">등록된 상품 수</th><th scope="col">이용료</th></tr></thead><tbody>' + TIERS.map(([a, b]) => '<tr><td>' + a + '</td><td>' + b + '</td></tr>').join('') + '</tbody></table></div></div></section>' +
+    '<section><div class="sec__head"><h2 class="sec__title">서비스 이용 정보</h2></div><div class="card"><div class="tblw"><table class="info"><tbody>' +
+      '<tr><th scope="row">서비스 이용 안내</th><td colspan="3"><ul class="tl">' + GUIDE.map((g) => '<li>' + esc(g) + '</li>').join('') + '</ul></td></tr>' +
+      '<tr><th scope="row">서비스 플랜명</th><td>' + planCell + '</td><th scope="row">계약기간</th><td>12개월 (중도해지 가능, 위약금 없음)</td></tr>' +
+      '<tr><th scope="row">판매수수료(VAT포함)</th><td>' + feeCell + '</td><th scope="row">서비스 이용료(VAT포함)</th><td><div class="fee-var"><strong>66,000원 ~</strong><span class="fee-var__tag">등록 상품 수에 따라 달라져요</span></div><div class="fee-var__ref">상품 수별 이용료는 위 「서비스 이용료 정보」 표에서 확인하세요.</div></td></tr>' +
+      '<tr><th scope="row">배송지연 페널티</th><td colspan="3"><span class="pen"><span class="chip">1일차 3%</span><span class="chip">2일차 6%</span><span class="chip">3일차 9%</span><span class="chip">3일 이상 10%</span></span></td></tr>' +
+      '<tr><th scope="row">품질 페널티</th><td colspan="3">3%</td></tr></tbody></table></div></div></section>' +
+    '<section><div class="sec__head"><h2 class="sec__title">서비스 이용 해지 및 일시정지</h2></div><div class="pair">' +
+      '<div class="ac"><h3>계약 일시정지 안내</h3><ul class="bl"><li>셀러허브에 판매중인 모든 상품은 일정시간이 지난 후 판매중단이 됩니다.</li><li>계약 일시정지 기간 동안은 월 서비스 이용료가 발생하지 않습니다.</li></ul><button type="button" class="btn-md" data-demo="계약 일시정지">계약일시정지</button></div>' +
+      '<div class="ac"><h3>서비스 해지(퇴점) 안내</h3><ul class="bl"><li>퇴점 신청 후 셀러허브 운영자가 연락을 드리며, 최종 퇴점 의사가 있으실 경우 운영관리자에서 최종 퇴점 처리를 해드립니다.</li><li>퇴점 완료 후 [상품연동, 주문/교환/반품]건이 존재하는 경우 퇴점 완료일로부터 90일간 셀러 어드민을 로그인하실 수 있습니다.</li></ul><button type="button" class="btn-md btn-md--danger" data-demo="퇴점 신청">퇴점 신청</button></div>' +
+    '</div></section>' + act;
+  $('#demo').hidden = !S.saved;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function rerender(focusSel) {
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+  if (focusSel) { const el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+}
+
+$('#app').addEventListener('change', (e) => {
+  if (e.target.name === 'plan') { S.sel = e.target.value; if (S.sel !== 'pro6') S.agree = false; rerender('#plan-' + S.sel); }
+  else if (e.target.id === 'agree') { S.agree = e.target.checked; rerender('#agree'); }
+});
+$('#app').addEventListener('click', (e) => {
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) { const id = tg.dataset.toggle; S.open[id] = !isOpen(id); rerender('[data-toggle="' + id + '"]'); return; }
+  const dm = e.target.closest('[data-demo]');
+  if (dm) { toast('시안 화면이라 실제로 ' + dm.dataset.demo + '이 접수되지 않아요.'); return; }
+  if (e.target.closest('#finish') && !e.target.closest('#finish').disabled) {
+    S.saved = true; S.open = {}; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('플랜이 저장됐어요.');
+  }
+});
+$('#reset').addEventListener('click', () => { S.sel = null; S.saved = false; S.agree = false; S.open = {}; render(); window.scrollTo({ top: 0 }); });
+render();
+</script>
+
+</body></html>
