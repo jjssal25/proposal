@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연동현황 A안 시안</title>
+<link rel="stylesheet" href="https://gcore.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f9f9f9;font-family:Pretendard,"Noto Sans KR",sans-serif;font-size:14px;line-height:21px;color:#2e2f33;padding:24px;min-width:1440px}
+.wrap{width:1400px}
+h2{font-size:24px;font-weight:700;color:#2e2e2e;line-height:1.3;margin-bottom:16px}
+h2 span{font-size:12px;font-weight:500;letter-spacing:-.05em}
+.sec{background:#fff;border:1px solid #d7d8db;border-radius:8px;margin-bottom:16px}
+/* rate */
+.rate{padding:30px;display:flex}
+.rate_total{width:340px;padding-right:0;border-right:1px solid #f0f3fa;margin-right:0}
+.rate_total .tt{font-size:16px;font-weight:700;color:#000;line-height:30px}
+.donut{position:relative;width:180px;height:180px;margin:4px 0 14px 70px}
+.donut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#000}
+.ri{position:relative;margin-bottom:0}
+.ri h4{font-size:14px;font-weight:700;display:inline-block;line-height:30px}
+.ri em{position:absolute;right:20px;top:5px;font-style:normal;font-weight:700;font-size:14px}
+.bar{width:320px;height:6px;border-radius:5px;background:#f0f3fa;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;border-radius:15px;background:#2d9eff}
+.formula{margin-left:50px}
+.formula h4{font-size:16px;font-weight:700;line-height:20px;letter-spacing:-.05em;color:#000;margin-bottom:6px}
+.formula p{font-size:14px;line-height:20px;letter-spacing:-.05em;color:#000}
+.formula ul{margin-top:48px}
+.formula li{list-style:disc;line-height:24px;font-size:14px;letter-spacing:-.05em;margin-left:20px}
+.formula li:first-child{font-weight:700}
+.formula button{width:139px;height:38px;font:700 12px Pretendard,sans-serif;border:1px solid #898989;background:#fff;margin:10px 0 0 20px;border-radius:4px}
+.blue{color:#2d9eff}
+/* search */
+.search{padding:0 14px 30px}
+.search .ttl{font-size:14px;font-weight:700;padding:16px 0 12px}
+.row{display:flex;align-items:center;min-height:54px;border-top:1px solid #eee;padding:8px 0}
+.row .lb{width:130px;font-size:13px;font-weight:700;color:#6c6c6c}
+.sel{display:inline-flex;align-items:center;justify-content:space-between;height:32px;border:1px solid #d7d8db;border-radius:4px;background:#fff;padding:0 12px;font-size:14px;color:#47484d}
+.inp{height:32px;border:1px solid #d7d8db;border-radius:4px;background:#f6f6f6;padding:0 12px;display:inline-flex;align-items:center;color:#aaa}
+.dbtn{display:inline-flex;border:1px solid #d7d8db;border-radius:8px;overflow:hidden;margin-left:12px}
+.dbtn span{padding:0 14px;height:32px;line-height:32px;font-size:13px;color:#6c6c6c;border-right:1px solid #d7d8db}
+.dbtn span:last-child{border-right:0}
+.rad{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+.rad i{width:18px;height:18px;border-radius:50%;border:1px solid #c8c9cc;background:#fff;display:inline-block}
+.rad i.on{border:5px solid #2d9eff}
+.malltog{background:#f6f6f6;border-top:1px solid #eee;margin:0 -14px;padding:10px 14px;font-size:13px;font-weight:700;color:#6c6c6c}
+.malls{display:flex;gap:28px;padding:16px 0 4px;font-size:14px;font-weight:700}
+.cb{display:inline-block;width:16px;height:16px;border:1px solid #c8c9cc;border-radius:3px;background:#fff;vertical-align:-3px;margin-right:6px}
+.cb.on{background:#2d9eff;border-color:#2d9eff;position:relative}
+.cb.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bigbtns{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.bigbtns span{width:160px;height:54px;line-height:54px;border-radius:8px;text-align:center;color:#fff;font-size:18px;font-weight:500;background:#9a9a9a}
+.bigbtns span.act{background:#2d9eff}
+/* list */
+.list{padding:20px 14px 30px}
+.con_title{display:inline-block;font-size:16px;font-weight:700;color:#2c9eff;line-height:24px;padding:0 0 5px;border-bottom:2px solid #2c9eff;margin-bottom:16px}
+.tool{display:flex;justify-content:flex-end;gap:8px;margin-bottom:-8px}
+.tool .sel{height:40px;border-radius:4px}
+.tool .btn{height:38px;line-height:38px;padding:0 12px;border-radius:8px;background:#2c9eff;color:#fff;font-size:13px;font-weight:500;align-self:center;margin-left:4px}
+.cell_total{font-size:14px;line-height:18px;color:#2e2e2e;margin-bottom:8px}
+.cell_total span{font-weight:700}
+.tw{overflow:hidden;border:0}
+table{border-collapse:collapse;table-layout:fixed;width:1336px}
+th{background:#f0f0f0;color:#6c6c6c;font-size:13px;font-weight:400;line-height:19px;padding:11px 4px 9px;border:1px solid #d7d8db;text-align:center}
+td{font-size:13px;line-height:19px;padding:10px;border:1px solid #d7d8db;text-align:center;vertical-align:middle;color:#2e2e2e;height:130px}
+td.mall{text-align:left;vertical-align:top}
+td.nm{text-align:left}
+.code{font-size:14px;font-weight:700;color:#2e2e2e;line-height:19px;padding-right:21px;background:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' rx='4' fill='%23363D4D'/%3E%3Ccircle cx='7' cy='7' r='3.25' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M9.5 9.5L11.5 11.5' stroke='white' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right center}
+.lbl{font-size:12px;font-weight:700;margin-top:3px;line-height:19px}
+.dt{font-size:14px;font-weight:700;color:#2d9eff;line-height:19px}
+.im{display:inline-block;width:40px;height:40px;border-radius:4px;background:#eceef2}
+/* annotations */
+.n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e8590c;color:#fff;font-size:12px;font-weight:700;vertical-align:middle;margin-left:6px}
+.hl{outline:2px dashed #e8590c;outline-offset:-3px}
+.legend{margin-top:8px;font-size:14px;line-height:26px}
+.legend b{font-weight:700}
+</style></head><body><div class="wrap">
+
+<h2>연동현황 <span>등록하신 상품의 연동현황을 확인하고, 원하는 상품을 직접 재연동할 수 있어요.</span></h2>
+
+<div class="sec rate">
+ <div class="rate_total">
+  <div class="tt">연동성공률 <span style="color:#a1a7b3">&#9432;</span></div>
+  <div class="donut"><svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="#f0f3fa" stroke-width="16"/><circle cx="90" cy="90" r="80" fill="none" stroke="#2d9eff" stroke-width="16" stroke-dasharray="395.8 502.7" transform="rotate(-90 90 90)"/></svg><b>78.74%</b></div>
+  <div class="ri"><h4>판매중 상품 연동성공률</h4><em>63.91%</em></div><div class="bar"><i style="width:63.91%"></i></div>
+  <div class="ri"><h4>품절 상품 연동 성공률</h4><em>82.25%</em></div><div class="bar" style="margin-bottom:0"><i style="width:82.25%"></i></div>
+ </div>
+ <div class="formula">
+  <h4>상품 연동현황 조회</h4>
+  <p>등록한 상품의 연동현황을 확인할 수 있어요.<br>연동이 잘 되었는지 궁금한 상품을 검색해 보세요. 상품연동 목록에서 연동 여부를 알려드려요.</p>
+  <h4 style="margin-top:30px">재연동하기</h4>
+  <p>원하는 상품을 선택해서 직접 재연동할 수 있어요. 다만 쇼핑몰 상품코드가 있는 상품만 재연동할 수 있어요.</p>
+  <ul><li>연동현황 조회 기능은 아직 베타 테스트 중이어서 검색 결과가 실제 연동현황과 다를 수 있어요.</li><li>자세한 사용법은 아래에 있는 가이드를 참고해 주세요. 그 밖의 궁금한 점은 화면 <span class="blue">오른쪽 아래에 있는 셀러TALK으로 문의</span>해 주세요.</li></ul>
+  <button type="button">이용가이드 다운로드</button>
+ </div>
+</div>
+
+<div class="sec search">
+ <div class="ttl">상품 연동현황 조회</div>
+ <div class="row"><span class="lb">검색어</span><span class="sel" style="width:110px">상품명 <small>&#9662;</small></span><span class="inp" style="width:590px;margin-left:8px">&nbsp;</span></div>
+ <div class="row"><span class="lb">브랜드</span><span class="sel" style="width:160px">브랜드선택 <small>&#9662;</small></span></div>
+ <div class="row"><span class="lb">기간</span><span class="sel" style="width:100px">최근연동일 <small>&#9662;</small></span><span class="inp" style="width:90px;margin-left:8px">20261130</span><span style="margin:0 6px">-</span><span class="inp" style="width:90px">20261207</span><span class="dbtn"><span>오늘</span><span>일주일</span><span>15일</span><span>한 달</span><span>두 달</span><span>전체</span></span></div>
+ <div class="row"><span class="lb">판매상태</span><span class="rad"><i class="on"></i><b>전체</b></span><span class="rad"><i></i>판매중</span><span class="rad"><i></i>품절</span></div>
+ <div class="malltog">상품 연동 쇼핑몰 &#8963;<span class="n">1</span></div>
+ <div class="malls hl"><span><span class="cb on"></span>연동 쇼핑몰 전체 선택/해제</span><span style="font-weight:400"><span class="cb on"></span>지마켓</span><span style="font-weight:400"><span class="cb on"></span>쿠팡</span><span style="font-weight:400"><span class="cb on"></span>스마트스토어</span></div>
+ <div class="bigbtns"><span>초기화</span><span class="act">검색</span></div>
+</div>
+
+<div class="sec list">
+ <div class="con_title">상품연동 목록</div>
+ <div class="tool"><span class="sel" style="width:103px">10개씩 보기 <small>&#9662;</small></span><span class="sel" style="width:103px">최근연동일시 ↓ <small>&#9662;</small></span><span class="btn">재연동하기</span></div>
+ <div class="cell_total">[TOTAL: <span>3,990</span> 개 / 검색 <span>317</span> 개]</div>
+ <div class="tw"><table>
+ <colgroup><col style="width:41px"><col style="width:41px"><col style="width:111px"><col style="width:77px"><col style="width:104px"><col style="width:104px"><col style="width:60px"><col style="width:263px"><col style="width:115px"><col style="width:210px"><col style="width:210px"><col style="width:210px"></colgroup>
+ <thead><tr><th></th><th>번호</th><th>공급사/브랜드</th><th>고유번호</th><th>상품수정일시</th><th>최근연동일시</th><th>이미지</th><th>상품명</th><th>판매상태(노출여부)</th>
+  <th><span class="cb"></span>지마켓<span class="n">1</span></th><th><span class="cb"></span>쿠팡</th><th><span class="cb"></span>스마트스토어</th></tr></thead>
+ <tbody>
+ <tr><td><span class="cb" style="margin:0"></span></td><td>317</td><td>예시공급사<br>예시브랜드</td><td>2348884</td><td>2026-10-07<br>16:34:07</td><td>2026-12-07<br>12:36:59</td><td><span class="im"></span></td><td class="nm">[예시] 탄산음료 1.5L 8개</td><td>판매 중(노출)</td>
+  <td class="mall"><span class="cb"></span><span class="code">4188773540</span><div class="lbl">최근 연동일시</div><div class="dt">2026-10-07 17:40:09</div></td>
+  <td class="mall"><span class="cb"></span><span class="code">F461524488</span><div class="lbl">최근 연동일시</div><div class="dt">2026-10-07 17:40:09</div></td>
+  <td class="mall"><span class="cb"></span><span class="code">4654229771</span><div class="lbl">최근 연동일시</div><div class="dt">2026-10-07 17:40:09</div></td></tr>
+ <tr><td><span class="cb on" style="margin:0"></span></td><td>311</td><td>예시공급사<br>예시브랜드</td><td>2197586</td><td>2026-11-06<br>17:04:55</td><td>2026-12-07<br>12:36:55</td><td><span class="im"></span></td><td class="nm">[예시] 사이다 500ml 18개</td><td>판매 중(노출)</td>
+  <td class="mall"><span class="cb on"></span><span class="code">4281713785</span><div class="lbl">최근 연동일시</div><div class="dt">2026-11-07 06:09:31</div></td>
+  <td class="mall hl"><span class="cb on"></span><span class="code">F597277981</span><div class="lbl">최근 연동일시</div><div class="dt">2026-11-07 06:09:31</div><span class="n" style="margin:6px 0 0">2</span><span class="n" style="margin:6px 0 0 4px">4</span><div style="font-size:12px;color:#8a8a8a;margin-top:4px">&#8593; 이전: 빨간 날짜 · 실패 · 사유 박스</div></td>
+  <td class="mall"><span class="cb"></span><span class="code">4457652287</span><div class="lbl">최근 연동일시</div><div class="dt">2026-11-07 06:09:31</div></td></tr>
+ <tr><td><span class="cb" style="margin:0"></span></td><td>309</td><td>예시공급사<br>예시브랜드</td><td>2346490</td><td>2026-08-27<br>09:46:07</td><td>2026-12-07<br>12:36:55</td><td><span class="im"></span></td><td class="nm">[예시] 라면 113g 6개</td><td>판매 중(노출)</td>
+  <td class="mall"><span class="cb"></span><span class="code">4187605649</span><div class="lbl">최근 연동일시</div><div class="dt">2026-08-27 10:27:19</div></td>
+  <td class="mall hl"><span class="n" style="margin:0">3</span><div style="font-size:12px;color:#8a8a8a;margin-top:4px">연동 코드 없음 &#8594; 빈 칸 (최근 연동일시 미노출)</div></td>
+  <td class="mall"><span class="cb"></span><span class="code">4654229656</span><div class="lbl">최근 연동일시</div><div class="dt">2026-08-27 10:27:19</div></td></tr>
+ </tbody></table></div>
+</div>
+
+<div class="legend">
+ <b><span class="n" style="margin:0 6px 0 0">1</span>연동 설정된 몰만 노출</b> — 검색 영역 체크박스와 테이블 열 모두 동일하게, 설정 안 된 몰은 숨김<br>
+ <b><span class="n" style="margin:0 6px 0 0">2</span>성공/실패·빨간 날짜 제거</b> — 날짜는 항상 파란색, 연동 코드가 있으면 마지막 연동이 실패여도 날짜 노출<br>
+ <b><span class="n" style="margin:0 6px 0 0">3</span>연동 코드 없는 셀</b> — 최근 연동일시 미노출(빈 칸)<br>
+ <b><span class="n" style="margin:0 6px 0 0">4</span>사유 박스 전체 제거</b> — 성공 건 메시지 포함<br>
+ <span style="color:#6c6c6c">그 외(폰트, 버튼, 카드, 표, 상단 성공률 영역)는 기존 CSS 값 그대로이고, 사유 박스 제거로 행 높이만 기존 250px에서 줄어듭니다.</span>
+</div>
+
+</div></body></html>
